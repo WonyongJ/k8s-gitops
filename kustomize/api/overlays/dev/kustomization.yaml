@@ -10,4 +10,4 @@ configMapGenerator:
   - name: api-config
     behavior: merge
     literals:
-      - API_MESSAGE=api response (dev v2)
+      - API_MESSAGE=api response (dev v3)
