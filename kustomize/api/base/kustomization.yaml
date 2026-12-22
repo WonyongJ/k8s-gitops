@@ -1,0 +1,10 @@
+resources:
+  - deployment-api.yaml
+  - service-api.yaml
+  - hpa-api.yaml
+  - configmap-content.yaml
+
+configMapGenerator:
+  - name: api-config
+    literals:
+      - API_MESSAGE=api response

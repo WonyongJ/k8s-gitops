@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-content
+data:
+  index.html: |
+    maintenance at 23:00

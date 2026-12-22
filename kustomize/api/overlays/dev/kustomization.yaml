@@ -1,0 +1,13 @@
+namespace: dev
+
+resources:
+  - ../../base
+
+patches:
+  - path: hpa-api.yaml
+
+configMapGenerator:
+  - name: api-config
+    behavior: merge
+    literals:
+      - API_MESSAGE=api response (dev v2)

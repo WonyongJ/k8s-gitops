@@ -1,0 +1,4 @@
+apiVersion: v2
+name: web
+description: 환경마다 다른 값을 넣어 web을 배포하는 차트
+version: 0.1.0

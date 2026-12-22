@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(kind delete cluster *)",
+      "Bash(kind delete clusters *)"
+    ],
+    "ask": [
+      "Bash(* delete *)",
+      "Bash(* drain *)"
+    ]
+  }
+}

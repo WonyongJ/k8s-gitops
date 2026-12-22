@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: api-crash
+  labels:
+    app: api-crash
+spec:
+  containers:
+    - name: api
+      image: busybox:1.38
+      command:
+        - sh
+        - -c
+        - |
+          echo "api: reading connection settings"
+          if [ -z "$DB_HOST" ]; then
+            echo "api: DB_HOST is empty. the container cannot start."
+            exit 1
+          fi
+          echo "api: settings loaded (DB_HOST=$DB_HOST)"
+          echo "api: listening on :8080"
+          sleep 3600
+      env:
+        - name: DB_HOST
+          value: "redis.default.svc.cluster.local"
