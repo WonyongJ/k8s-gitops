@@ -7,3 +7,6 @@ resources:
   limits:
     cpu: 500m
     memory: 128Mi
+
+image:
+  tag: "1.30.99"
