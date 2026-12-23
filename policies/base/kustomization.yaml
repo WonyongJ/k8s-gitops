@@ -1,3 +1,4 @@
 resources:
   - serviceaccount-default.yaml
   - networkpolicy-default-deny.yaml
+  - networkpolicy-dns.yaml
