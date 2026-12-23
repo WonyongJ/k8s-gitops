@@ -5,6 +5,7 @@ resources:
 
 patches:
   - path: hpa-api.yaml
+  - path: service-api.yaml
 
 configMapGenerator:
   - name: api-config
