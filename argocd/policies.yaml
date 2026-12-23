@@ -16,3 +16,22 @@ spec:
     automated:
       prune: true
       selfHeal: true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: policies-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/WonyongJ/k8s-gitops.git
+    targetRevision: main
+    path: policies/overlays/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
