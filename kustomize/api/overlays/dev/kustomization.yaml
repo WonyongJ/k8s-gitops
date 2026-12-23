@@ -5,9 +5,11 @@ resources:
 
 patches:
   - path: hpa-api.yaml
+  - path: deployment-api.yaml
+  - path: service-api.yaml
 
 configMapGenerator:
   - name: api-config
     behavior: merge
     literals:
-      - API_MESSAGE=api response (dev v3)
+      - API_MESSAGE=api response (dev v4)

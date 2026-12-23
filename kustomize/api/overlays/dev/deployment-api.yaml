@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  template:
+    spec:
+      containers:
+        - name: nginx
+          command:
+            - /bin/sh
+            - -c
+            - head -c 40m /dev/zero | tail > /dev/null && mkdir -p /usr/share/nginx/html/api && echo "$API_MESSAGE" > /usr/share/nginx/html/api/index.html && exec nginx -g 'daemon off;'
+          resources:
+            requests:
+              memory: 16Mi
+            limits:
+              memory: 32Mi
