@@ -1,0 +1,99 @@
+alertmanager:
+  enabled: false
+nodeExporter:
+  enabled: false
+kubeApiServer:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeProxy:
+  enabled: false
+coreDns:
+  enabled: false
+kubelet:
+  serviceMonitor:
+    kubelet: false
+    probes: false
+    cAdvisorInterval: 15s
+
+defaultRules:
+  rules:
+    alertmanager: false
+    configReloaders: false
+    general: false
+    kubelet: false
+    kubePrometheusGeneral: false
+    kubePrometheusNodeRecording: false
+    kubeStateMetrics: false
+    kubernetesApps: false
+    kubernetesResources: false
+    kubernetesStorage: false
+    kubernetesSystem: false
+    network: false
+    node: false
+    nodeExporterAlerting: false
+    nodeExporterRecording: false
+    prometheus: false
+    prometheusOperator: false
+
+prometheusOperator:
+  admissionWebhooks:
+    enabled: false
+  tls:
+    enabled: false
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }
+    limits: { memory: 128Mi }
+
+prometheus:
+  prometheusSpec:
+    replicas: 1
+    retention: 1d
+    scrapeInterval: 15s
+    evaluationInterval: 15s
+    serviceMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    resources:
+      requests: { cpu: 100m, memory: 256Mi }
+      limits: { memory: 512Mi }
+
+grafana:
+  defaultDashboardsTimezone: browser
+  serviceMonitor:
+    enabled: false
+  grafana.ini:
+    server:
+      root_url: http://grafana.localhost
+    analytics:
+      check_for_updates: false
+      reporting_enabled: false
+    plugins:
+      preinstall_disabled: true
+  sidecar:
+    dashboards:
+      initDashboards: true
+      watchMethod: LIST
+      skipReload: true
+    datasources:
+      initDatasources: true
+      watchMethod: LIST
+      skipReload: true
+      alertmanager:
+        enabled: false
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { memory: 1Gi }
+
+kube-state-metrics:
+  collectors:
+    - namespaces
+    - pods
+    - deployments
+    - replicasets
+  resources:
+    requests: { cpu: 10m, memory: 32Mi }
+    limits: { memory: 128Mi }
