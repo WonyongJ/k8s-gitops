@@ -6,7 +6,7 @@ image:
 resources:
   requests:
     cpu: 50m
-    memory: 32Mi
+    memory: 32Gi
   limits:
     cpu: 250m
-    memory: 64Mi
+    memory: 64Gi
