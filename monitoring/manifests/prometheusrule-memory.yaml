@@ -1,0 +1,22 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: container-memory
+spec:
+  groups:
+    - name: container-memory
+      rules:
+        - alert: ContainerMemoryNearLimit
+          expr: |
+            max by (namespace, pod, container) (
+              container_memory_working_set_bytes{namespace=~"default|dev", container!="", image!=""}
+            )
+            / on (namespace, pod, container)
+            max by (namespace, pod, container) (
+              kube_pod_container_resource_limits{namespace=~"default|dev", resource="memory"}
+            ) > 0.8
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "{{ $labels.namespace }}의 {{ $labels.pod }} 메모리가 limit의 {{ $value | humanizePercentage }}"
