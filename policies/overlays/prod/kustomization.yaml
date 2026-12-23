@@ -2,6 +2,3 @@ namespace: default
 
 resources:
   - viewer.yaml
-  - ../../base
-  - networkpolicy-gateway.yaml
-  - networkpolicy-redis.yaml
