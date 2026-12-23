@@ -1,0 +1,14 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: web
+spec:
+  namespaceSelector:
+    matchNames:
+      - default
+      - dev
+  selector:
+    matchLabels:
+      app: web
+  endpoints:
+    - port: metrics
