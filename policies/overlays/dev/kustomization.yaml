@@ -2,3 +2,4 @@ namespace: dev
 
 resources:
   - ../../base
+  - viewer.yaml
