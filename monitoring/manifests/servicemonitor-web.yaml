@@ -11,4 +11,4 @@ spec:
     matchLabels:
       app: web
   endpoints:
-    - port: metrics
+    - port: http-metrics
