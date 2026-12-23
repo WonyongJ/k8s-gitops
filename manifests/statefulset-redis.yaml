@@ -18,6 +18,11 @@ spec:
       containers:
         - name: redis
           image: redis:8.12.2
+          resources:
+            requests:
+              memory: 32Mi
+            limits:
+              memory: 128Mi
           args:
             - --appendonly
             - "yes"
