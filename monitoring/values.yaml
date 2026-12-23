@@ -63,6 +63,11 @@ prometheus:
 
 grafana:
   defaultDashboardsTimezone: browser
+  additionalDataSources:
+    - name: Loki
+      type: loki
+      uid: loki
+      url: http://loki:3100
   serviceMonitor:
     enabled: false
   grafana.ini:
